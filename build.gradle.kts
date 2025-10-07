@@ -1,6 +1,6 @@
 plugins {
     id("java")
-    id("com.diffplug.spotless") version "6.25.0"
+    id("com.diffplug.spotless") version "8.0.0"
 }
 
 group = "com.kousenit"
@@ -8,7 +8,7 @@ version = "1.0-SNAPSHOT"
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 repositories {
@@ -59,7 +59,7 @@ tasks.test {
 spotless {
     java {
         target("src/**/*.java")
-        palantirJavaFormat("2.63.0")  // This is what langchain4j uses
+        palantirJavaFormat("2.76.0")
     }
 
     // If you have Kotlin files
@@ -78,7 +78,7 @@ spotless {
     format("misc") {
         target("*.gradle", "*.gradle.kts", "*.md", ".gitignore")
         trimTrailingWhitespace()
-        indentWithSpaces(4)
+        leadingTabsToSpaces(4)
         endWithNewline()
     }
 }

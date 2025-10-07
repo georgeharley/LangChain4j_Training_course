@@ -1,15 +1,10 @@
 package com.kousenit.langchain4j;
 
-import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.openai.OpenAiChatModel;
-import dev.langchain4j.service.AiServices;
-import dev.langchain4j.service.V;
-import org.junit.jupiter.api.Test;
-
-import java.util.List;
-
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_1_NANO;
 import static org.junit.jupiter.api.Assertions.*;
+
+import dev.langchain4j.service.V;
+import java.util.List;
+import org.junit.jupiter.api.Test;
 
 /**
  * Lab 4: AI Services Interface
@@ -27,12 +22,13 @@ class AiServicesTests {
      * Interface for filmography service that provides movie information.
      */
     interface FilmographyService {
-        @dev.langchain4j.service.SystemMessage("You are a helpful assistant that provides accurate information about actors and their movies.")
+        @dev.langchain4j.service.SystemMessage(
+                "You are a helpful assistant that provides accurate information about actors and their movies.")
         List<String> getMovies(@dev.langchain4j.service.UserMessage String actor);
-        
+
         @dev.langchain4j.service.SystemMessage("You are a movie expert. Provide detailed analysis.")
         String analyzeActor(@dev.langchain4j.service.UserMessage String actorName);
-        
+
         ActorFilms getFullFilmography(String actorName);
     }
 
@@ -62,7 +58,7 @@ class AiServicesTests {
         // TODO: Test simple movie list
         // List<String> tomHanksMovies = service.getMovies("Tom Hanks");
         // System.out.println("Tom Hanks movies: " + tomHanksMovies);
-        
+
         // TODO: Test actor analysis
         // String analysis = service.analyzeActor("Meryl Streep");
         // System.out.println("Meryl Streep analysis: " + analysis);
@@ -126,13 +122,14 @@ class AiServicesTests {
      * Interface for document analysis service.
      */
     interface DocumentAnalyzer {
-        @dev.langchain4j.service.SystemMessage("You are an expert document analyzer. Provide concise, accurate analysis.")
+        @dev.langchain4j.service.SystemMessage(
+                "You are an expert document analyzer. Provide concise, accurate analysis.")
         @dev.langchain4j.service.UserMessage("Analyze this document content and provide key insights: {{content}}")
         String analyzeDocument(@V("content") String documentContent);
-        
+
         @dev.langchain4j.service.UserMessage("Extract the main themes from: {{content}}")
         List<String> extractThemes(@V("content") String documentContent);
-        
+
         @dev.langchain4j.service.UserMessage("Rate the sentiment of this content from 1-10: {{content}}")
         int analyzeSentiment(@V("content") String documentContent);
     }
@@ -190,13 +187,14 @@ class AiServicesTests {
      * Interface for creative writing service with multiple data types.
      */
     interface CreativeWritingService {
-        @dev.langchain4j.service.SystemMessage("You are a creative writing assistant specializing in {{genre}} fiction.")
+        @dev.langchain4j.service.SystemMessage(
+                "You are a creative writing assistant specializing in {{genre}} fiction.")
         @dev.langchain4j.service.UserMessage("Write a {{wordCount}}-word story about {{topic}} in the {{genre}} genre")
         String writeStory(@V("genre") String genre, @V("topic") String topic, @V("wordCount") int wordCount);
-        
+
         @dev.langchain4j.service.UserMessage("Generate {{count}} creative character names for a {{setting}} story")
         List<String> generateCharacterNames(@V("setting") String setting, @V("count") int count);
-        
+
         @dev.langchain4j.service.UserMessage("Rate the creativity level of this story from 1-10: {{story}}")
         int rateCreativity(@V("story") String story);
     }

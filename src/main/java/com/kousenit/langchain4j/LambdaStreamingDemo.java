@@ -1,10 +1,10 @@
 package com.kousenit.langchain4j;
 
-import dev.langchain4j.model.chat.StreamingChatModel;
-import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
-
 import static dev.langchain4j.model.LambdaStreamingResponseHandler.onPartialResponse;
 import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_1_NANO;
+
+import dev.langchain4j.model.chat.StreamingChatModel;
+import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
 
 public class LambdaStreamingDemo {
     public static void main(String[] args) throws InterruptedException {

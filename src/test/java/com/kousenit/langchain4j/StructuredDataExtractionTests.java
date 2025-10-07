@@ -1,19 +1,13 @@
 package com.kousenit.langchain4j;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.openai.OpenAiChatModel;
-import dev.langchain4j.service.AiServices;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.V;
-import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_1_NANO;
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 /**
  * Lab 3: Structured Data Extraction
@@ -87,7 +81,7 @@ class StructuredDataExtractionTests {
     interface ActorService {
         @SystemMessage("You are a movie database expert.")
         ActorFilms getActorFilmography(@UserMessage String actorName);
-        
+
         @SystemMessage("You are a comprehensive movie database expert. Provide accurate filmographies.")
         ActorFilmographies getMultipleActorFilmographies(@UserMessage String actors);
     }
@@ -179,10 +173,7 @@ class StructuredDataExtractionTests {
     interface AdvancedActorService {
         @SystemMessage("You are an expert movie database assistant specializing in actor filmographies.")
         @UserMessage("Generate filmography for {{actorName}} with exactly {{movieCount}} of their most famous movies")
-        ActorFilms getSpecificActorFilmography(
-            @V("actorName") String actorName,
-            @V("movieCount") int movieCount
-        );
+        ActorFilms getSpecificActorFilmography(@V("actorName") String actorName, @V("movieCount") int movieCount);
     }
 
     /**

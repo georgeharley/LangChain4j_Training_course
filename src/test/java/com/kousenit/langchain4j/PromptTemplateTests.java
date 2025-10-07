@@ -1,18 +1,10 @@
 package com.kousenit.langchain4j;
 
-import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.openai.OpenAiChatModel;
-import dev.langchain4j.service.AiServices;
-import dev.langchain4j.service.V;
-import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
-
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_1_NANO;
 import static org.junit.jupiter.api.Assertions.*;
+
+import dev.langchain4j.service.V;
+import java.io.IOException;
+import org.junit.jupiter.api.Test;
 
 /**
  * Lab 4: Prompt Templates
@@ -20,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * This lab demonstrates how to use prompt templates with LangChain4j.
  * You'll learn how to:
  * - Create and use simple prompt templates with variable substitution
- * - Load templates from resource files  
+ * - Load templates from resource files
  * - Use templates with AiServices annotations
  * - Work with different data types in template variables
  */
@@ -45,13 +37,14 @@ class PromptTemplateTests {
         //         .build();
 
         // TODO: Create prompt template with variables
-        // PromptTemplate template = PromptTemplate.from("Tell me {{count}} movies whose soundtrack was composed by {{composer}}");
-        
+        // PromptTemplate template = PromptTemplate.from("Tell me {{count}} movies whose soundtrack was composed by
+        // {{composer}}");
+
         // TODO: Create variables map
         // Map<String, Object> variables = new HashMap<>();
         // variables.put("count", "5");
         // variables.put("composer", "John Williams");
-        
+
         // TODO: Apply template and generate response
         // Prompt prompt = template.apply(variables);
         // String response = model.chat(prompt.text());
@@ -86,15 +79,15 @@ class PromptTemplateTests {
         //         .getResourceAsStream("movie_prompt.mustache")
         //         .readAllBytes()
         // );
-        
+
         // TODO: Create template from loaded content
         // PromptTemplate template = PromptTemplate.from(templateContent);
-        
+
         // TODO: Create variables with different values
         // Map<String, Object> variables = new HashMap<>();
         // variables.put("count", "10");
         // variables.put("composer", "Michael Giacchino");
-        
+
         // TODO: Apply and generate response
         // Prompt prompt = template.apply(variables);
         // String response = model.chat(prompt.text());
@@ -111,7 +104,7 @@ class PromptTemplateTests {
     interface MovieService {
         @dev.langchain4j.service.UserMessage("Tell me {{count}} movies whose soundtrack was composed by {{composer}}")
         String getMoviesByComposer(@V("count") int count, @V("composer") String composer);
-        
+
         @dev.langchain4j.service.UserMessage("List {{count}} {{genre}} movies from the {{decade}}s")
         String getMoviesByGenreAndDecade(@V("count") int count, @V("genre") String genre, @V("decade") String decade);
     }
@@ -143,7 +136,8 @@ class PromptTemplateTests {
         // String hanZimmerMovies = service.getMoviesByComposer(7, "Hans Zimmer");
         // System.out.println("Hans Zimmer Movies: " + hanZimmerMovies);
         // assertNotNull(hanZimmerMovies);
-        // assertTrue(hanZimmerMovies.toLowerCase().contains("hans") || hanZimmerMovies.toLowerCase().contains("zimmer"));
+        // assertTrue(hanZimmerMovies.toLowerCase().contains("hans") ||
+        // hanZimmerMovies.toLowerCase().contains("zimmer"));
 
         // TODO: Test second template method
         // String scifiMovies = service.getMoviesByGenreAndDecade(5, "science fiction", "1980");
@@ -157,16 +151,18 @@ class PromptTemplateTests {
      */
     interface RestaurantService {
         @dev.langchain4j.service.SystemMessage("You are a helpful restaurant recommendation assistant.")
-        @dev.langchain4j.service.UserMessage("Recommend {{count}} {{cuisine}} restaurants in {{city}} with a budget of ${{budget}} per person")
+        @dev.langchain4j.service.UserMessage(
+                "Recommend {{count}} {{cuisine}} restaurants in {{city}} with a budget of ${{budget}} per person")
         String getRestaurantRecommendations(
-            @V("count") int count, 
-            @V("cuisine") String cuisine, 
-            @V("city") String city, 
-            @V("budget") double budget
-        );
-        
-        @dev.langchain4j.service.UserMessage("Create a {{mealType}} menu for {{people}} people with dietary restrictions: {{restrictions}}")
-        String createMenu(@V("mealType") String mealType, @V("people") int people, @V("restrictions") String restrictions);
+                @V("count") int count,
+                @V("cuisine") String cuisine,
+                @V("city") String city,
+                @V("budget") double budget);
+
+        @dev.langchain4j.service.UserMessage(
+                "Create a {{mealType}} menu for {{people}} people with dietary restrictions: {{restrictions}}")
+        String createMenu(
+                @V("mealType") String mealType, @V("people") int people, @V("restrictions") String restrictions);
     }
 
     /**
@@ -196,7 +192,8 @@ class PromptTemplateTests {
         // String recommendations = service.getRestaurantRecommendations(3, "Italian", "San Francisco", 75.50);
         // System.out.println("Restaurant Recommendations: " + recommendations);
         // assertNotNull(recommendations);
-        // assertTrue(recommendations.toLowerCase().contains("italian") || recommendations.toLowerCase().contains("san francisco"));
+        // assertTrue(recommendations.toLowerCase().contains("italian") || recommendations.toLowerCase().contains("san
+        // francisco"));
 
         // TODO: Test menu creation
         // String menu = service.createMenu("dinner", 8, "vegetarian, gluten-free");

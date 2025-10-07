@@ -1,19 +1,8 @@
 package com.kousenit.langchain4j;
 
-import dev.langchain4j.data.message.SystemMessage;
-import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.StreamingChatModel;
-import dev.langchain4j.model.chat.response.ChatResponse;
-import dev.langchain4j.model.chat.response.StreamingChatResponseHandler;
-import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
-import org.junit.jupiter.api.Test;
-
-import java.util.Arrays;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_1_NANO;
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
 
 /**
  * Lab 2: Streaming Responses
@@ -49,7 +38,7 @@ class StreamingResponseTests {
 
         // TODO: Create user message
         // String userMessage = "Tell me a story about a brave robot.";
-        
+
         // TODO: Set up synchronization and response collection
         // CountDownLatch latch = new CountDownLatch(1);
         // StringBuilder fullResponse = new StringBuilder();
@@ -78,7 +67,7 @@ class StreamingResponseTests {
 
         // TODO: Wait for completion
         // latch.await();
-        
+
         // TODO: Verify response was received
         // assertFalse(fullResponse.toString().isEmpty());
     }
@@ -105,13 +94,13 @@ class StreamingResponseTests {
         // TODO: Create system and user messages
         // SystemMessage systemMessage = SystemMessage.from("You are a helpful coding assistant.");
         // UserMessage userMessage = UserMessage.from("Explain recursion in simple terms.");
-        
+
         // TODO: Set up synchronization
         // CountDownLatch latch = new CountDownLatch(1);
         // StringBuilder responseBuilder = new StringBuilder();
 
         // TODO: Stream with multiple messages
-        // model.chat(Arrays.asList(systemMessage, userMessage), 
+        // model.chat(Arrays.asList(systemMessage, userMessage),
         //     new StreamingChatResponseHandler() {
         //         @Override
         //         public void onPartialResponse(String token) {
@@ -163,7 +152,7 @@ class StreamingResponseTests {
 
         // TODO: Attempt streaming with error handling
         // String userMessage = "This should fail due to invalid API key";
-        // 
+        //
         // model.chat(userMessage, new StreamingChatResponseHandler() {
         //     @Override
         //     public void onPartialResponse(String token) {

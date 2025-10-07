@@ -1,19 +1,8 @@
 package com.kousenit.langchain4j;
 
-import dev.langchain4j.mcp.client.DefaultMcpClient;
-import dev.langchain4j.mcp.client.McpClient;
-import dev.langchain4j.mcp.client.transport.McpTransport;
-import dev.langchain4j.mcp.client.transport.stdio.StdioMcpTransport;
-import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.openai.OpenAiChatModel;
-import dev.langchain4j.service.AiServices;
-import org.junit.jupiter.api.Test;
-
-import java.time.Duration;
-import java.util.List;
-
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_1_NANO;
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
 
 /**
  * Lab 6.5: MCP (Model Context Protocol) Integration
@@ -53,7 +42,7 @@ class McpIntegrationTests {
     @Test
     void basicMcpClientSetup() {
         // TODO: Implement basic MCP client setup test
-        
+
         // TODO: Create stdio transport for MCP "everything" server via npx
         // McpTransport transport = new StdioMcpTransport.Builder()
         //         .command(List.of("npx", "-y", "@modelcontextprotocol/server-everything"))
@@ -94,7 +83,7 @@ class McpIntegrationTests {
     @Test
     void mcpToolsWithAiServices() {
         // TODO: Implement MCP tools integration with AiServices
-        
+
         // TODO: Configure chat model
         // ChatModel chatModel = OpenAiChatModel.builder()
         //         .apiKey(System.getenv("OPENAI_API_KEY"))
@@ -117,7 +106,7 @@ class McpIntegrationTests {
         // McpToolProvider mcpToolProvider = McpToolProvider.builder()
         //         .mcpClients(mcpClient)
         //         .build();
-        
+
         // TODO: Define AI assistant interface
         // interface McpAssistant {
         //     String chat(String message);
@@ -132,7 +121,7 @@ class McpIntegrationTests {
         // TODO: Test using MCP tools
         // String response1 = assistant.chat("What tools are available to you from the MCP server?");
         // String response2 = assistant.chat("Can you use any filesystem or utility tools to help me?");
-        
+
         // TODO: Verify responses
         // assertNotNull(response1, "Response about available tools should not be null");
         // assertNotNull(response2, "Response about tool capabilities should not be null");
@@ -154,7 +143,7 @@ class McpIntegrationTests {
     @Test
     void combiningLocalAndMcpTools() {
         // TODO: Implement hybrid local + MCP tools test
-        
+
         // TODO: Configure chat model
         // ChatModel chatModel = OpenAiChatModel.builder()
         //         .apiKey(System.getenv("OPENAI_API_KEY"))
@@ -193,7 +182,8 @@ class McpIntegrationTests {
 
         // TODO: Test combining local and external tools
         // String response1 = assistant.chat("What's the current date and time, and what tools do you have available?");
-        // String response2 = assistant.chat("What's the current date, and can you also tell me what MCP tools you can access?");
+        // String response2 = assistant.chat("What's the current date, and can you also tell me what MCP tools you can
+        // access?");
 
         // TODO: Verify responses demonstrate both tool types
         // assertNotNull(response1, "Hybrid response should not be null");
@@ -217,7 +207,7 @@ class McpIntegrationTests {
     @Test
     void mcpToolProviderConfiguration() {
         // TODO: Implement MCP tool provider configuration test
-        
+
         // TODO: Configure chat model
         // ChatModel chatModel = OpenAiChatModel.builder()
         //         .apiKey(System.getenv("OPENAI_API_KEY"))
